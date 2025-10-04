@@ -8,14 +8,29 @@
     "@testing-library/user-event": "^14.5.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1",
+    "react-router-dom": "^7.9.3",
+    "react-scripts": "^5.0.0",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "lint": "eslint src/ --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "eslint src/ --ext .js,.jsx,.ts,.tsx --fix",
+    "docker:build": "docker build -t react-ui-app:latest .",
+    "docker:run": "docker run -d --name react-ui-app-container -p 3000:80 react-ui-app:latest",
+    "docker:stop": "docker stop react-ui-app-container && docker rm react-ui-app-container",
+    "docker:logs": "docker logs react-ui-app-container",
+    "docker:compose": "docker-compose up --build",
+    "docker:compose:down": "docker-compose down",
+    "docker:compose:proxy": "docker-compose --profile proxy up --build",
+    "deploy": "./deploy.sh docker",
+    "deploy:k8s": "./deploy.sh k8s",
+    "deploy:dev": "ENVIRONMENT=dev ./deploy.sh k8s",
+    "deploy:prod": "ENVIRONMENT=production ./deploy.sh k8s",
+    "cleanup": "./deploy.sh cleanup"
   },
   "eslintConfig": {
     "extends": [

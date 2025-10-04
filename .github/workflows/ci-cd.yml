@@ -1,0 +1,52 @@
+name: Test and Build React UI App
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "docs/**"
+      - "*.md"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # Test and build only - no Docker operations for self-hosted deployment
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Run tests (fast)
+        run: npm test -- --watchAll=false --passWithNoTests
+
+      - name: Build application
+        run: npm run build
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Archive build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-files
+          path: build/
+          retention-days: 7
+
+      - name: Notify deployment ready
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "✅ Build successful! Ready for local deployment."
+          echo "📦 Pull latest changes on your server and run './deploy-local.sh' to deploy."

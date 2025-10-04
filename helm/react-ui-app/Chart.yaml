@@ -1,0 +1,16 @@
+apiVersion: v2
+name: react-ui-app
+description: A Helm chart for React UI Under Development application
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - react
+  - web
+  - ui
+home: https://github.com/mhd-riaz/react-ui-under-development
+sources:
+  - https://github.com/mhd-riaz/react-ui-under-development
+maintainers:
+  - name: Riaz
+    email: riaz@example.com

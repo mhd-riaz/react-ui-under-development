@@ -1,0 +1,70 @@
+# Production environment values
+# Use with: helm install -f values.yaml -f values-production.yaml
+
+# Higher replica count for production
+replicaCount: 3
+
+image:
+  pullPolicy: IfNotPresent # Use cached images for stability
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 200m
+    memory: 256Mi
+
+ingress:
+  enabled: true
+  annotations:
+    # Choose based on your provider:
+    # For nginx:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+
+    # For AWS ALB (uncomment if using AWS):
+    # kubernetes.io/ingress.class: alb
+    # alb.ingress.kubernetes.io/scheme: internet-facing
+    # alb.ingress.kubernetes.io/target-type: ip
+    # alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:region:account:certificate/cert-id
+
+    # For GCP (uncomment if using GCP):
+    # kubernetes.io/ingress.class: gce
+    # kubernetes.io/ingress.global-static-ip-name: your-static-ip
+  hosts:
+    - host: your-production-domain.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: react-ui-app-tls
+      hosts:
+        - your-production-domain.com
+
+# Enable autoscaling for production
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+# Production environment variables
+env:
+  NODE_ENV: "production"
+
+# Add pod disruption budget for high availability
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+# Production security context
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  readOnlyRootFilesystem: false
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL

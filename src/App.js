@@ -1,6 +1,12 @@
+import {
+  Navigate,
+  Route,
+  BrowserRouter as Router,
+  Routes,
+} from "react-router-dom";
 import "./App.css";
 
-function App() {
+function HomePage() {
   return (
     <div className="container">
       <div className="icon">⚡</div>
@@ -48,6 +54,20 @@ function App() {
         <small>© {new Date().getFullYear()} - Developer's Workspace</small>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        {/* Main route for the home page */}
+        <Route path="/" element={<HomePage />} />
+
+        {/* Wildcard route - redirects any other path to home */}
+        <Route path="/*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Router>
   );
 }
 

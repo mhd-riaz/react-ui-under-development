@@ -1,0 +1,33 @@
+# Development environment values
+# Use with: helm install -f values.yaml -f values-dev.yaml
+
+# Minimal resources for development
+replicaCount: 1
+
+image:
+  pullPolicy: Always # Always pull latest for development
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: nginx
+  hosts:
+    - host: react-ui-app-dev.localhost
+      paths:
+        - path: /
+          pathType: Prefix
+
+# Disable autoscaling in development
+autoscaling:
+  enabled: false
+
+env:
+  NODE_ENV: "development"
